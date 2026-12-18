@@ -514,11 +514,11 @@ mod tests {
         let path = dir.join("minuo_radio_icon_rgba.bin");
         let built_in = load_pixels(&path).expect("missing override uses embedded RGBA on a fresh thread");
         assert_eq!(built_in.len(), PIXELS);
-        // SHA-256 of the custom wheel pixels (tools/make_netease_assets.py).
+        // SHA-256 of the embedded MinuoRadio pixel badge pixels.
         use sha2::{Digest, Sha256};
         assert_eq!(format!("{:x}", Sha256::digest(&built_in)),
-            "a8a707d1313cc049ecd779f37976da95ec3cb00834d8b5f8cd2923c8aa9deaee",
-            "embedded wheel must match the NetEase edition asset");
+            "d683f33de72a1d85f62aa3a830cd337b1fefce033e373a76b5f05de78571bfb4",
+            "embedded wheel must match the MinuoRadio pixel badge asset");
         assert!(built_in.iter().skip(3).step_by(4).any(|&a| a < 255), "icon transparency is preserved");
         let custom = vec![37; PIXELS];
         std::fs::write(&path, &custom).unwrap();

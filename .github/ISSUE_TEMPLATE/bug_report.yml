@@ -1,0 +1,50 @@
+name: Bug report / Reporte de error
+description: Report a reproducible issue / Describe un problema reproducible
+title: "[Bug]: "
+body:
+  - type: input
+    id: mod_version
+    attributes:
+      label: Mod version / Versión del mod
+      placeholder: "0.3.2"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / Entorno
+      description: Windows version, VODKA version, game build, Apple Music version and audio device. / Versión de Windows, VODKA, juego, Apple Music y dispositivo de audio.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Pasos para reproducir
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / Comportamiento observado
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Comportamiento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs and screenshots / Registros y capturas anonimizados
+      description: Remove tokens, account information, personal paths and unrelated content before attaching. / Elimina tokens, datos de cuenta, rutas personales y contenido ajeno antes de adjuntar.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks / Comprobaciones
+      options:
+        - label: I checked existing issues and removed personal information. / Revisé los issues existentes y eliminé información personal.
+          required: true

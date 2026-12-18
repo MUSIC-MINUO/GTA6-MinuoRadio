@@ -1,0 +1,102 @@
+# MinuoRadio · GTA VI 车载电台（全音乐平台版）
+# 支持：网易云音乐、QQ 音乐、酷狗、酷我、Spotify、Apple Music，以及任何提供 Windows
+# 媒体会话（SMTC）的播放器；一台客户端都不装也能用（国内网易云榜单，海外本机音乐库）。
+# 免责声明：本软件不包含任何游戏文件，请通过官方渠道合法购买并拥有 GTA VI 游戏本体；
+# 本项目为非官方模组，与 Rockstar Games / Take-Two Interactive 无任何关联。
+# 声音从哪来（v1.2 起，v1.20 起默认 auto，v1.22 起 auto 看的是「真的在播」）：
+#   source = "auto"    # 默认：有受支持的桌面播放器**正在出声**（有活动的音频会话）就抓客户端；
+#                      # 只是挂在托盘没在放歌不算；没在放就走免客户端流支路（国内网易云榜单/登录，
+#                      # 海外本地音乐库，见下面 stream_mode）。游戏运行中也会每 5 秒重判一次，
+#                      # 中途打开播放器开始放歌 / 关掉播放器会自动切换，不用重启游戏。
+#   source = "stream"  # 强制免客户端：mod 自己取歌、自己解码，只走游戏电台管线，不抓桌面客户端
+#   source = "client" # 强制抓正在播的桌面播放器（原来的方式，音质跟随客户端设置）；
+#                      # 没有客户端在运行时这一路必然没声音
+source = "auto"
+# stream 支路按系统语言分流（v1.19）：中文系统走网易云榜单/登录，其它语言走本机音乐文件夹轮播。
+#   stream_mode = "auto"      # 默认：按上面的地区自动选（中文=网易云，其它=本地音乐库）
+#   stream_mode = "netease"   # 强制网易云支路（不管系统语言）
+#   stream_mode = "local"     # 强制本地音乐库支路（不联网、不弹登录二维码）
+stream_mode = "auto"
+# 本地音乐库支路的文件夹；留空用系统「音乐」这个 Known Folder（你在 Windows 里把「音乐」挪到别的盘也认），
+# 取不到才退回 %USERPROFILE%\Music。递归扫子文件夹（最多 8 层，跳过隐藏/系统/软链接目录，最多 5000 首，
+# 每 5 分钟或播完一轮自动重扫一次，新拷进来的歌不用重启）。
+# 歌名/歌手优先读文件内嵌标签（ID3v2 / FLAC / MP4），没有标签才按文件名「歌手 - 标题」拆；
+# 电台图标显示文件内嵌封面，没有就用同目录的 cover.jpg / folder.jpg / front.jpg / album.jpg。
+# 解码失败的文件本次运行内不再选，不会卡住轮播。
+# 仅在 stream_mode = "local"，或非中文系统的 auto 模式下生效。
+# local_music_dir = ""
+# stream 模式下播哪个榜单（没登录时用；3778678 = 热歌榜，换成任意公开歌单 ID 也行）
+stream_playlist = 3778678
+# 登录后播什么：daily（每日推荐，默认）| fm（私人FM）| playlist（用下面的 account_playlist）
+account_source = "daily"
+# account_source = "playlist" 时填歌单 ID；登录成功后日志里会列出你的歌单和它们的 ID
+account_playlist = 0
+# 无缝切歌：播这一首时把下一首下载到游戏目录的 minuo_radio_cache\ 里，切歌就不用等网络
+# （只保留最近 6 首，其余自动删除；false = 每首都边下边播）
+prefetch = true
+# 音量对齐（v1.17）：每首歌先解码测一遍综合响度（BS.1770-4，和本地文件同一套表），再抬/压到游戏电台的
+# 基准响度，响的母带压下去、轻的母带抬上来，不再对所有歌一刀切。
+#   stream_target_lufs = 目标响度，游戏自己的电台在 -14 左右（范围 -20 ~ -6），一般不用动
+#   stream_gain_db     = 在测得的增益之上再加一个固定微调（dB，默认 0；整体偏小就 +2、+4，偏大就 -2）
+# 测不到的歌（边下边播、解码器拒识）退回到固定 -9 dB，避免直接盖过游戏音乐。
+stream_target_lufs = -14.0
+stream_gain_db = 0.0
+# 绑哪个桌面客户端（全平台）：netease（网易云，默认）| apple_music | spotify
+#   | auto（自动挑在运行的：网易云 -> Apple Music -> Spotify -> 内置识别的播放器）
+#   | any（谁在放抓谁，内置认识 QQ音乐 / 酷狗 / 酷我 / Spotify / YesPlayMusic / Deezer /
+#          TIDAL / MusicBee / foobar2000 / AIMP / iTunes 等媒体会话播放器）
+#   | custom（自定义，用文件末尾的 player_exe / player_name / player_match）
+# 浏览器（Chrome / Edge / Firefox 等）故意不支持（会把所有标签页的声音一起抓进来）。
+player = "netease"
+# 离开电台后是否继续由游戏播（true = 连续电台；false = 离开就暂停，回来再继续）
+continuous_radio = true
+# 世界里的收音机（NPC 车、商店等）也能拨到 MinuoRadio 并播你的音乐：默认开（v1.23 起）。
+# 改成 false 则只有玩家自己的车载电台播，世界里的收音机拨到我们台不出声。
+world_radios = true
+# 把专辑封面做成电台图标（网易云 Windows 客户端不提供封面，这项对网易云无效）
+album_art = false
+# 本地音乐文件的响度归一化（默认关；开启后本地文件按下面的 LUFS 与流媒体对齐）
+normalize_local_files = false
+local_files_lufs = -14.0
+# 游戏启动时如果网易云正在播，是否先暂停一次。
+# 建议保持 true：进游戏先暂停，上车选中电台后由 mod 自动接着播，下车离开电台后也会停住；
+# 改成 false 的话，你进游戏前正在听的歌在离开电台后会被"还"回桌面接着播（这是刻意的，但容易吓一跳）。
+pause_on_start = true
+# 打开暂停菜单/地图时暂停网易云（此功能只对 Spotify 有效）
+pause_on_game_pause = false
+# 手柄（D-pad 左键长按呼出电台轮盘）上的按键操作
+controller_skip = true
+# 键盘快捷键：默认只开一个 = 随机切歌（别的键一个都不占用，避免顶掉游戏自己的按键）
+keyboard_controls = true
+# F5 改键面板（MinuoRadioControls.exe）：默认关，因为 F5 同时也是 VODKA 的步行模式切换键。
+# 想用面板改键就改成 true，然后进游戏按 F5。
+controls_panel = false
+
+[audio]
+# 电台音量 0.0 ~ 1.0（改这里；手柄的十字键上/下已经还给游戏了）
+station_volume = 1.0
+# 限幅器，避免爆音
+limiter = true
+
+# [controls]
+# 默认只有 key_next = "="（随机切歌），不用改。
+# 想加备用键或自定义就取消注释，格式是「主键, 备用键」；写 "" 或 "none" 表示这个动作不绑键。
+# key_next = "=, MediaNextTrack"
+# key_prev = ""            # 默认不绑（手柄方块/X 仍是上一首）
+# key_play_pause = ""      # 默认不绑（会顶掉游戏里的 \ 电台轮盘，别乱填）
+# key_shuffle = ""
+# key_vol_up = ""
+# key_vol_down = ""
+
+# ── 换成别的播放器（v1.15 起全自动） ─────────────────────────────
+# player = "any" 就是「谁在放歌就用谁」，一个 exe 名字都不用查：
+#   内置识别 QQ音乐 / 酷狗 / 酷我 / YesPlayMusic / Deezer / TIDAL / MusicBee / foobar2000 / AIMP / iTunes，
+#   Spotify、Apple Music、网易云本来就有专用通道。
+#   前提是那个播放器会向 Windows 提供「媒体会话」（任务栏右侧/音量面板能看到它的媒体卡片）。
+# 浏览器（Chrome / Edge / Firefox / Opera / Brave / Vivaldi …）是故意不支持的：抓一个浏览器等于把
+#   所有标签页的声音一起抓进来，所以 player_exe 填浏览器会被拒绝并退回网易云。
+# 也可以点名：填了 player_exe 就用它，不再自动找。
+#   player       = any             # 或 custom / netease / apple_music / spotify / auto
+#   player_exe   = QQMusic.exe     # 可选：任务管理器里的进程名
+#   player_name  = QQ音乐           # 可选：轮盘上的站名，可以写中文
+#   player_match = qqmusic         # 可选：媒体会话 AUMID 片段，多个用逗号分开；不填按进程名匹配

@@ -1,0 +1,24 @@
+name: Feature request / Sugerencia
+description: Suggest an improvement / Propón una mejora
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Problema
+      description: What would you like to improve? / ¿Qué te gustaría mejorar?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement / Mejora propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and context / Alternativas y contexto
+      description: Do not include private data. / No incluyas datos privados.
+    validations:
+      required: false
